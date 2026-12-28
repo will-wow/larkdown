@@ -7,6 +7,7 @@ import (
 	"go.abhg.dev/goldmark/hashtag"
 	"gopkg.in/yaml.v3"
 
+	"github.com/will-wow/larkdown/gmast"
 	"github.com/will-wow/larkdown/mdfront"
 )
 
@@ -386,7 +387,7 @@ func (r *Renderer) renderImage(w util.BufWriter, source []byte, node ast.Node, e
 	n, _ := node.(*ast.Image)
 
 	_, _ = w.WriteString("![")
-	_, _ = w.Write(n.Text(source))
+	_, _ = w.Write(gmast.NodeText(n, source))
 	_, _ = w.WriteString("](")
 	_, _ = w.Write(n.Destination)
 
@@ -453,11 +454,11 @@ func (r *Renderer) renderFrontmatter(w util.BufWriter, source []byte, node ast.N
 		return ast.WalkContinue, nil
 	}
 
-	if r.Config.Frontmatter == nil {
+	if r.Frontmatter == nil {
 		return ast.WalkContinue, nil
 	}
 
-	data, err := yaml.Marshal(r.Config.Frontmatter)
+	data, err := yaml.Marshal(r.Frontmatter)
 	if err != nil {
 		return ast.WalkContinue, nil
 	}

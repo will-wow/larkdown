@@ -22,7 +22,7 @@ func TestForEachListItem(t *testing.T) {
 
 	items := []string{}
 	gmast.ForEachListItem(list, source, func(item ast.Node, index int) {
-		items = append(items, string(item.Text(source)))
+		items = append(items, string(gmast.NodeText(item, source)))
 	})
 
 	require.Equal(t, []string{"foo", "foo bar", "baz"}, items)
@@ -39,7 +39,7 @@ func TestForEachChild(t *testing.T) {
 
 	items := []string{}
 	gmast.ForEachChild(tree, source, func(item ast.Node, index int) {
-		items = append(items, string(item.Text(source)))
+		items = append(items, string(gmast.NodeText(item, source)))
 	})
 
 	require.Equal(t, []string{"foo", "foo bar", "baz"}, items)
@@ -60,7 +60,7 @@ func TestWalkSiblingsUntil(t *testing.T) {
 			return ast.WalkContinue, nil
 		}
 
-		if string(n.Text(source)) == "stop" {
+		if string(gmast.NodeText(n, source)) == "stop" {
 			return ast.WalkStop, nil
 		}
 
@@ -96,7 +96,7 @@ func TestFindSibling(t *testing.T) {
 		return heading.Level == 2
 	})
 
-	require.Equal(t, "Heading 2 Again", string(secondH2.Text(source)))
+	require.Equal(t, "Heading 2 Again", string(gmast.NodeText(secondH2, source)))
 }
 
 func TestLastChildOfHeading(t *testing.T) {
@@ -117,5 +117,5 @@ func TestLastChildOfHeading(t *testing.T) {
 	lastChild, err := gmast.LastChildOfHeading(tree.FirstChild())
 	require.NoError(t, err, "error finding last child of heading 2")
 
-	require.Equal(t, "Body H3", string(lastChild.Text(source)))
+	require.Equal(t, "Body H3", string(gmast.NodeText(lastChild, source)))
 }

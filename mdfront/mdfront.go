@@ -6,7 +6,6 @@ import (
 
 	"github.com/yuin/goldmark"
 	"github.com/yuin/goldmark/ast"
-	gast "github.com/yuin/goldmark/ast"
 	"github.com/yuin/goldmark/parser"
 	"github.com/yuin/goldmark/renderer"
 	"github.com/yuin/goldmark/text"
@@ -44,7 +43,7 @@ type astTransformer struct {
 }
 
 // Transform adds a new frontmatter node to the AST.
-func (a *astTransformer) Transform(doc *gast.Document, reader text.Reader, pc parser.Context) {
+func (a *astTransformer) Transform(doc *ast.Document, reader text.Reader, pc parser.Context) {
 	fontMatterNode := &Node{}
 
 	doc.InsertBefore(doc, doc.FirstChild(), fontMatterNode)

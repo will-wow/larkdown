@@ -9,6 +9,7 @@ import (
 	"github.com/yuin/goldmark/extension"
 
 	"github.com/will-wow/larkdown"
+	"github.com/will-wow/larkdown/gmast"
 	"github.com/will-wow/larkdown/internal/test"
 	"github.com/will-wow/larkdown/match"
 	"github.com/will-wow/larkdown/query"
@@ -49,7 +50,23 @@ func TestHeading(t *testing.T) {
 
 		match, err := query.QueryOne(tree, source, matcher)
 		require.NoError(t, err)
-		require.Equal(t, "Heading 2", string(match.Text(source)))
+		require.Equal(t, "Heading 2", string(gmast.NodeText(match, source)))
+	})
+
+	t.Run("should match a name across inline markup", func(t *testing.T) {
+		tree, source := test.TreeFromMd(t, `
+		## Hello *world*
+
+		Body
+		`)
+
+		matcher := []match.Node{
+			match.Heading{Level: 2, Name: []byte("Hello world")},
+		}
+
+		match, err := query.QueryOne(tree, source, matcher)
+		require.NoError(t, err)
+		require.Equal(t, "Hello world", string(gmast.NodeText(match, source)))
 	})
 }
 
