@@ -37,12 +37,8 @@ func QueryOne(doc ast.Node, source []byte, query []match.Node) (found ast.Node, 
 		return nil, fmt.Errorf("empty markdown file")
 	}
 
-	for {
-		// If we are at the end of the document, failure. Break.
-		if node == nil {
-			break
-		}
-
+	// Stop at the end of the document, which means failure.
+	for node != nil {
 		// If we are out of queries, failure. Break.
 		if activeQueryIndex == queryCount {
 			break

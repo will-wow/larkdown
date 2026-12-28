@@ -70,9 +70,9 @@ func (m Branch) Match(node ast.Node, index int, source []byte) bool {
 	}
 
 	if m.CaseInsensitive {
-		return bytes.EqualFold(node.FirstChild().Text(source), m.Name)
+		return bytes.EqualFold(gmast.NodeText(node, source), m.Name)
 	}
-	return bytes.Equal(node.FirstChild().Text(source), m.Name)
+	return bytes.Equal(gmast.NodeText(node, source), m.Name)
 }
 
 // A heading branch ends when the next heading is of the same or higher level.
@@ -138,9 +138,9 @@ func (m Heading) Match(node ast.Node, index int, source []byte) bool {
 	}
 
 	if m.CaseInsensitive {
-		return bytes.EqualFold(node.FirstChild().Text(source), m.Name)
+		return bytes.EqualFold(gmast.NodeText(node, source), m.Name)
 	}
-	return bytes.Equal(node.FirstChild().Text(source), m.Name)
+	return bytes.Equal(gmast.NodeText(node, source), m.Name)
 }
 
 // String prints the heading matcher for debugging.

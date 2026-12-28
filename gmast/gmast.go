@@ -19,16 +19,10 @@ func ForEachListItem(node *ast.List, source []byte, fn func(item ast.Node, index
 
 // ForEachChild runs a callback on each direct child of a node.
 func ForEachChild(node ast.Node, source []byte, fn func(child ast.Node, index int)) {
-	child := node.FirstChild()
 	index := 0
-	for {
-		if child == nil {
-			break
-		}
-
+	for child := node.FirstChild(); child != nil; child = child.NextSibling() {
 		fn(child, index)
 		index++
-		child = child.NextSibling()
 	}
 }
 

@@ -34,7 +34,7 @@ tasks:
   lint:go:
     desc: Run golangci-lint
     cmds:
-      - go run github.com/golangci/golangci-lint/cmd/golangci-lint@v1.53.3 run
+      - go run github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.16.0 run
 
   publish:
     desc: Publish a version
@@ -51,7 +51,7 @@ tasks:
     desc: Run goimports
     cmds:
       - go mod tidy
-      - go run golang.org/x/tools/cmd/goimports@v0.11.0 -w -local github.com/will-wow/larkdown .
+      - go run golang.org/x/tools/cmd/goimports@v0.54.0 -w -local github.com/will-wow/larkdown .
 
   fmt:prettier:
     desc: Run prettier on non-go files

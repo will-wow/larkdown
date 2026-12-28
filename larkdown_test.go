@@ -9,6 +9,7 @@ import (
 	"go.abhg.dev/goldmark/hashtag"
 
 	"github.com/will-wow/larkdown"
+	"github.com/will-wow/larkdown/gmast"
 	"github.com/will-wow/larkdown/internal/test"
 	"github.com/will-wow/larkdown/match"
 )
@@ -66,7 +67,7 @@ func TestFindAll(t *testing.T) {
 			doc, source, matcher,
 			match.Tag{},
 			func(node ast.Node, source []byte) (string, error) {
-				return string(node.Text(source)), nil
+				return string(gmast.NodeText(node, source)), nil
 			})
 		require.NoError(t, err)
 
